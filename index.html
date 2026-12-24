@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30263d"><meta name="description" content="Saturday Atlas — a personal map of your parkrun journey.">
+<title>Saturday Atlas — Your journey, mapped.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2330263d'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23f3a64a' stroke-width='2'/%3E%3Cpath d='M40 15L35 36 23 49 29 28Z' fill='%23f3a64a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="geography.js"></script><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to atlas</a>
+<div class="shell">
+<aside class="sidebar">
+  <a href="#atlas" class="brand" aria-label="Saturday Atlas home"><span class="logo" aria-hidden="true"><i></i></span><span>Saturday<span class="brand-bottom">Atlas<span class="brand-dot">.</span></span></span></a>
+  <div class="side-label">YOUR JOURNEY</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button data-view="atlas" class="nav-link active"><span data-icon="map"></span> My Atlas</button>
+    <button data-view="passport" class="nav-link"><span data-icon="passport"></span> Passport</button>
+    <button data-view="performance" class="nav-link"><span data-icon="trend"></span> Progress</button>
+    <button data-view="discover" class="nav-link"><span data-icon="compass"></span> Discover</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="side-card"><div class="mini-compass">✳</div><strong>Every Saturday counts.</strong><p>Not just how fast, but how far your Saturdays take you.</p></div>
+    <button id="manageData" class="nav-link"><span data-icon="settings"></span> Manage data</button>
+    <div class="profile"><div class="avatar">SA</div><div><strong id="profileName">Sample journey</strong><small id="profileMode">Demo data</small></div></div>
+  </div>
+</aside>
+<main id="main">
+<header class="topbar"><div class="breadcrumb"><span>My journey</span><span class="crumb-slash">/</span><strong id="crumb">Atlas</strong></div><div class="header-actions"><span class="demo-indicator" id="dataBadge"><i></i> Demo journey</span><button class="button primary" id="addRun"><span data-icon="plus"></span> Log a Saturday</button></div></header>
+<section class="view" id="atlas-view">
+  <div class="page-heading"><div><div class="eyebrow">YOUR SATURDAYS, MAPPED.</div><h1>Look how far you’ve come<span class="accent">.</span></h1><p>Every pin is a place, a memory, and a morning worth remembering.</p></div><button id="share" class="button outline"><span data-icon="share"></span> Share journey</button></div>
+  <div class="metrics" id="metrics"></div>
+  <div class="map-layout">
+    <section class="map-card" aria-label="Interactive event map">
+      <div class="map-toolbar"><div class="map-title"><span class="map-icon" data-icon="map"></span><div><h2>My Atlas</h2><small id="mapCount">Your visited and unexplored events</small></div></div><div class="filters" role="group" aria-label="Event filter"><button data-filter="all" class="selected">All events</button><button data-filter="visited">Visited</button><button data-filter="unvisited">Unexplored</button></div></div>
+      <div class="map-area" id="mapArea">
+        <canvas id="basemap" aria-hidden="true"></canvas><div id="markers" class="markers"></div>
+        <div class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Find an event..." aria-label="Find an event" autocomplete="off"><div id="searchResults" class="search-results" hidden></div></div>
+        <div class="map-top-right"><button id="resetMap" title="Return to Australia" aria-label="Return to Australia" class="map-control"><span data-icon="globe"></span></button><button id="fitMap" title="Fit visited events" aria-label="Fit visited events" class="map-control"><span data-icon="locate"></span></button></div>
+        <div class="zoom-controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button></div>
+        <div class="compass"><span>N</span><i></i></div>
+        <div class="map-legend"><div><i class="legend-dot visited"></i> Visited</div><div><i class="legend-dot unexplored"></i> Unexplored</div><div><i class="legend-dot home"></i> Home event</div></div>
+        <div class="map-credit">Map data: Natural Earth · approximate event locations</div>
+        <div class="map-label" id="mapRegion">AUSTRALIA</div>
+      </div>
+      <div class="timeline"><button id="play" class="play" title="Replay journey" aria-label="Replay journey"><span data-icon="play"></span></button><div class="timeline-content"><div class="timeline-header"><strong>Journey replay</strong><span id="timelineValue">All time</span></div><input type="range" id="yearRange" aria-label="Show visits through year"><div class="timeline-years" id="timelineYears"></div></div><button class="route-toggle" id="routeToggle" aria-pressed="false"><span data-icon="route"></span> Routes</button></div>
+    </section>
+    <aside class="detail-column">
+      <section class="detail-card" id="eventDetail" aria-live="polite"></section>
+      <section class="visited-card"><div class="section-heading"><h2>Recent places</h2><button id="allPlaces" class="text-button">See all <span>→</span></button></div><div id="recentList"></div></section>
+    </aside>
+  </div>
+  <section class="explore-strip"><div class="explore-symbol" data-icon="compass"></div><div><h2>Where to next?</h2><p id="nextText">There’s a new Saturday waiting for you.</p></div><button data-jump="discover" class="button outline">Discover events <span>→</span></button></section>
+</section>
+<section class="view secondary" id="passport-view" hidden><div class="page-heading"><div><div class="eyebrow">PLACES THAT BECAME MEMORIES</div><h1>Your passport<span class="accent">.</span></h1><p>One stamp for every distinct event you’ve made part of your story.</p></div></div><div class="metrics" id="passportMetrics"></div><div class="section-heading extra"><h2>Your collection</h2><span class="subtle" id="passportCount"></span></div><div id="stampGrid" class="stamp-grid"></div></section>
+<section class="view secondary" id="performance-view" hidden><div class="page-heading"><div><div class="eyebrow">YOUR PACE, YOUR PROGRESS</div><h1>Small steps, big changes<span class="accent">.</span></h1><p>Compare your own Saturdays, not your place against anyone else.</p></div></div><div class="metrics" id="performanceMetrics"></div><div class="chart-card"><div class="section-heading"><div><h2>Your 5 km journey</h2><p class="subtle">Timed finishes by event · lower is faster</p></div><select id="courseSelect" aria-label="Filter progress by event"></select></div><div id="chart" class="chart"></div></div><div class="chart-card"><div class="section-heading"><h2>Recent timed finishes</h2></div><div id="resultList"></div></div></section>
+<section class="view secondary" id="discover-view" hidden><div class="page-heading"><div><div class="eyebrow">A NEW SATURDAY AWAITS</div><h1>Find your next adventure<span class="accent">.</span></h1><p>Unexplored events in the sample atlas, sorted by distance from your home event.</p></div></div><div class="section-heading extra"><h2>Places to explore</h2><select id="discoverRegion" aria-label="Filter event region"><option value="all">All regions</option></select></div><div id="discoverGrid" class="discover-grid"></div></section>
+<footer>Saturday Atlas <span>·</span> An independent prototype, not affiliated with parkrun. <span>·</span> Locations are approximate.</footer>
+</main>
+</div>
+<dialog id="logDialog"><form id="logForm"><div class="dialog-heading"><div><div class="eyebrow">ADD TO YOUR ATLAS</div><h2>Log a Saturday</h2></div><button type="button" class="close" data-close="logDialog" aria-label="Close">×</button></div><label>Event<select id="logEvent" required></select></label><label>Date<input type="date" id="logDate" required></label><label>Participation<select id="logRole"><option value="finish">Walked or ran</option><option value="volunteer">Volunteered</option></select></label><label id="logTimeLabel">Finish time (optional, MM:SS)<input id="logTime" placeholder="28:15" pattern="[0-9]{1,3}:[0-5][0-9]" inputmode="numeric"></label><p class="form-hint" id="logHint">Saved on this device only.</p><button type="submit" class="button primary full">Add to my atlas</button></form></dialog>
+<dialog id="dataDialog"><div class="dialog-heading"><div><div class="eyebrow">YOUR DATA</div><h2>Manage journey</h2></div><button type="button" class="close" data-close="dataDialog" aria-label="Close">×</button></div><p>Import your own participation history, or explore the example journey. Data stays in your browser; no account or official parkrun connection is required.</p><div class="csv-example"><strong>CSV format</strong><code>event,date,time,role<br>South Bank,2026-01-03,28:15,finish<br>New Farm,2026-01-10,,volunteer</code><small>Use an event from the atlas. You can add new event locations by including latitude,longitude,region columns.</small></div><label class="button primary full file-button">Import CSV<input type="file" id="importFile" accept=".csv,text/csv"></label><div class="dialog-buttons"><button class="button outline" id="exportData">Export CSV</button><button class="button outline" id="resetDemo">Restore demo</button><button class="button outline" id="clearData">Start empty</button></div><p id="dataStatus" class="form-hint" role="status"></p></dialog>
+<dialog id="shareDialog"><div class="dialog-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h2>Share your atlas</h2></div><button type="button" class="close" data-close="shareDialog" aria-label="Close">×</button></div><div id="shareSummary" class="share-summary"></div><button id="copySummary" class="button primary full">Copy journey summary</button><p class="form-hint" id="shareStatus" role="status"></p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
