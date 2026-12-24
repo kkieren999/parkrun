@@ -37,14 +37,14 @@
       <div class="map-area" id="mapArea">
         <canvas id="basemap" aria-hidden="true"></canvas><div id="markers" class="markers"></div>
         <div class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Find an event..." aria-label="Find an event" autocomplete="off"><div id="searchResults" class="search-results" hidden></div></div>
-        <div class="map-top-right"><button id="resetMap" title="Return to Australia" aria-label="Return to Australia" class="map-control"><span data-icon="globe"></span></button><button id="fitMap" title="Fit visited events" aria-label="Fit visited events" class="map-control"><span data-icon="locate"></span></button></div>
+        <div class="map-top-right"><button id="resetMap" title="Return to regional overview" aria-label="Return to regional overview" class="map-control"><span data-icon="globe"></span></button><button id="fitMap" title="Fit visited events" aria-label="Fit visited events" class="map-control"><span data-icon="locate"></span></button></div>
         <div class="zoom-controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button></div>
         <div class="compass"><span>N</span><i></i></div>
         <div class="map-legend"><div><i class="legend-dot visited"></i> Visited</div><div><i class="legend-dot unexplored"></i> Unexplored</div><div><i class="legend-dot home"></i> Home event</div></div>
         <div class="map-credit">Map data: Natural Earth · approximate event locations</div>
         <div class="map-label" id="mapRegion">AUSTRALIA</div>
       </div>
-      <div class="timeline"><button id="play" class="play" title="Replay journey" aria-label="Replay journey"><span data-icon="play"></span></button><div class="timeline-content"><div class="timeline-header"><strong>Journey replay</strong><span id="timelineValue">All time</span></div><input type="range" id="yearRange" aria-label="Show visits through year"><div class="timeline-years" id="timelineYears"></div></div><button class="route-toggle" id="routeToggle" aria-pressed="false"><span data-icon="route"></span> Routes</button></div>
+      <div class="timeline"><button id="play" class="play" title="Replay journey" aria-label="Replay journey"><span data-icon="play"></span></button><div class="timeline-content"><div class="timeline-header"><strong>Journey replay</strong><span id="timelineValue">All time</span></div><input type="range" id="yearRange" aria-label="Show visits through year"><div class="timeline-years" id="timelineYears"></div></div><button class="route-toggle" id="routeToggle" title="Show connections between first visits (not actual travel routes)" aria-pressed="false"><span data-icon="route"></span> Journey trail</button></div>
     </section>
     <aside class="detail-column">
       <section class="detail-card" id="eventDetail" aria-live="polite"></section>
